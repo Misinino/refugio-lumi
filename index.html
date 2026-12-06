@@ -197,6 +197,22 @@
         .producto.vendido .vendido-tag { display: block; }
         .producto.vendido .contenedor-img img { filter: grayscale(1) opacity(0.6); }
 
+        /* Cinta inferior en productos vendidos */
+        .producto.vendido .contenedor-img { position: relative; }
+        .producto.vendido .contenedor-img::after {
+            content: "Pronto repondremos stock \1F33F";
+            position: absolute;
+            left: 0; right: 0; bottom: 0;
+            padding: 9px 10px;
+            background: rgba(46, 125, 91, 0.92);
+            color: white;
+            text-align: center;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 0.4px;
+            pointer-events: none;
+        }
+
         /* WHATSAPP */
         .boton-whatsapp {
             display: inline-flex;
