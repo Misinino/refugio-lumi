@@ -270,12 +270,7 @@
             padding: 12px 0 18px;
             touch-action: pan-y; user-select: none;
             overflow: hidden;
-            background-color: rgba(255, 255, 255, 0.38);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            background: transparent;
         }
         /* escena: aquí viven las fotos apiladas (el texto va debajo, nunca encima) */
         .naipes-escena { position: relative; aspect-ratio: 360 / 250; perspective: 900px; }
@@ -301,6 +296,7 @@
             min-height: 2.4em; padding: 0 6%;
             display: flex; align-items: center; justify-content: center; text-align: center;
             font-size: 18px; font-weight: bold; line-height: 1.2; color: var(--color-madera);
+            text-shadow: 0 0 6px rgba(255,255,255,0.9), 0 0 12px rgba(255,255,255,0.8);
             transition: opacity 0.25s;
         }
         .naipes-titulo.cambiando { opacity: 0; }
@@ -308,7 +304,7 @@
         .naipes-punto { width: 9px; height: 9px; border-radius: 50%; border: none; padding: 0; background: rgba(93,64,55,0.35); cursor: pointer; }
         .naipes-punto.activo { background: #5d4037; transform: scale(1.25); }
         /* con una sola foto: recuadro más angosto y sin controles */
-        .naipes.uno { max-width: 420px; margin: 0 auto; }
+        .naipes.uno { max-width: 420px; margin: 0 auto; overflow: visible; }
         .naipes.uno .naipes-escena { aspect-ratio: 420 / 290; }
         .naipes.uno .naipe { width: 88%; }
         .naipes.uno .naipes-puntos { display: none; }
