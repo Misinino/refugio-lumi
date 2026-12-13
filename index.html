@@ -306,15 +306,18 @@
         .naipes-punto { width: 9px; height: 9px; border-radius: 50%; border: none; padding: 0; background: rgba(93,64,55,0.35); cursor: pointer; }
         .naipes-punto.activo { background: #5d4037; transform: scale(1.25); }
         /* con una sola foto: recuadro más angosto y sin controles */
-        .naipes.uno { max-width: 420px; margin: 0 auto; }
-        .naipes.uno .naipes-escena { aspect-ratio: 420 / 290; }
-        .naipes.uno .naipe { width: 88%; }
+        .naipes.uno { max-width: 520px; margin: 0 auto; padding: 26px 0 30px; }
+        .naipes.uno .naipes-escena { aspect-ratio: 360 / 255; }
+        .naipes.uno .naipe { width: min(370px, 78%); }
         .naipes.uno .naipes-puntos { display: none; }
         /* pantallas anchas: fotos del mismo tamaño que las de las tarjetas (370 x 250) */
         @media (min-width: 640px) {
             .naipes { --off: 31%; padding: 16px 0 22px; }
             .naipes-escena { aspect-ratio: 780 / 330; }
             .naipe { width: min(370px, 47%); }
+            .naipes.uno { padding: 32px 0 36px; }
+            .naipes.uno .naipes-escena { aspect-ratio: 520 / 310; }
+            .naipes.uno .naipe { width: min(370px, 75%); }
         }
 
         /* ===== MEJORAS ESTÉTICAS (prueba) ===== */
