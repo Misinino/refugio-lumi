@@ -57,7 +57,7 @@
             align-items: center;
             padding: 20px 40px;
             
-            background-color: rgba(255, 255, 255, 0.2); 
+            background-color: rgba(255, 255, 255, 0.38); 
             backdrop-filter: blur(15px); 
             -webkit-backdrop-filter: blur(15px);
             
@@ -156,14 +156,15 @@
         /* 5. TARJETAS DE PRODUCTO (CRISTAL 0.2) */
         .catalogo {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 370px));
+            justify-content: center;
             gap: 25px;
             max-width: 1200px;
             margin: 0 auto;
         }
 
         .producto {
-            background-color: rgba(255, 255, 255, 0.2);
+            background-color: rgba(255, 255, 255, 0.38);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.2);
@@ -260,6 +261,107 @@
                 margin: 0 auto;
             }
         }
+    
+        /* ===== CARRUSEL DE NAIPES v2 (prueba) ===== */
+        .catalogo.catalogo-carrusel { display: block; max-width: 780px; }
+        .naipes {
+            --off: 12%;                      /* cuánto asoman las tarjetas de atrás */
+            display: flex; flex-direction: column;
+            padding: 12px 0 18px;
+            touch-action: pan-y; user-select: none;
+            overflow: hidden;
+            background-color: rgba(255, 255, 255, 0.38);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        /* escena: aquí viven las fotos apiladas (el texto va debajo, nunca encima) */
+        .naipes-escena { position: relative; aspect-ratio: 360 / 250; perspective: 900px; }
+        .naipe {
+            position: absolute; left: 50%; top: 50%; width: 66%;
+            aspect-ratio: 370 / 250;        /* mismo formato que las fotos de las tarjetas */
+            border-radius: 14px; overflow: hidden; cursor: pointer;
+            border: 3px solid #fff;
+            background: #fff;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.28);
+            transition: transform 0.55s cubic-bezier(.4,.1,.2,1), opacity 0.5s, box-shadow 0.5s;
+            will-change: transform;
+        }
+        .naipe img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 11px; -webkit-user-drag: none; pointer-events: none; }
+        .naipe[data-pos="0"] { transform: translate(-50%, -50%) scale(1.06) rotateX(var(--ry, 0deg)) rotateY(var(--rx, 0deg)); z-index: 3; box-shadow: 0 12px 28px rgba(0,0,0,0.35); }
+        .naipe[data-pos="1"] { transform: translate(calc(-50% + var(--off)), -46%) rotate(8deg) scale(0.92); z-index: 2; }
+        .naipe[data-pos="2"] { transform: translate(calc(-50% - var(--off)), -46%) rotate(-8deg) scale(0.92); z-index: 1; }
+        .naipe[data-pos="oculta"] { transform: translate(-50%, -50%) scale(0.85); opacity: 0; z-index: 0; pointer-events: none; }
+        /* la tarjeta que sale vuela hacia un lado antes de irse al fondo */
+        .naipe.sale-izq { transform: translate(-125%, -50%) rotate(-14deg) scale(1.06) !important; z-index: 4 !important; }
+        .naipe.sale-der { transform: translate(25%, -50%) rotate(14deg) scale(1.06) !important; z-index: 4 !important; }
+        .naipes-titulo {
+            min-height: 2.4em; padding: 0 6%;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            font-size: 18px; font-weight: bold; line-height: 1.2; color: var(--color-madera);
+            transition: opacity 0.25s;
+        }
+        .naipes-titulo.cambiando { opacity: 0; }
+        .naipes-puntos { display: flex; justify-content: center; gap: 7px; margin-top: 8px; }
+        .naipes-punto { width: 9px; height: 9px; border-radius: 50%; border: none; padding: 0; background: rgba(93,64,55,0.35); cursor: pointer; }
+        .naipes-punto.activo { background: #5d4037; transform: scale(1.25); }
+        /* con una sola foto: recuadro más angosto y sin controles */
+        .naipes.uno { max-width: 420px; margin: 0 auto; }
+        .naipes.uno .naipes-escena { aspect-ratio: 420 / 290; }
+        .naipes.uno .naipe { width: 88%; }
+        .naipes.uno .naipes-puntos { display: none; }
+        /* pantallas anchas: fotos del mismo tamaño que las de las tarjetas (370 x 250) */
+        @media (min-width: 640px) {
+            .naipes { --off: 31%; padding: 16px 0 22px; }
+            .naipes-escena { aspect-ratio: 780 / 330; }
+            .naipe { width: min(370px, 47%); }
+        }
+
+        /* ===== MEJORAS ESTÉTICAS (prueba) ===== */
+        .producto.pronto { display: none; }              /* para mostrarla: quitar la clase "pronto" */
+        .precio { display: block; }
+        .boton-whatsapp { display: flex; width: max-content; min-width: 150px; justify-content: center; margin: 10px auto 0; }
+        /* botones alineados abajo aunque las descripciones tengan distinto largo */
+        .catalogo .producto:not(.naipes) { display: flex; flex-direction: column; }
+        .catalogo .producto.pronto { display: none; }
+        .catalogo .producto .info { flex: 1; display: flex; flex-direction: column; }
+        .catalogo .producto .info .boton-whatsapp { margin-top: auto; }
+        .catalogo .producto .info .precio { margin-bottom: 10px; }
+
+        .franja-pronto {
+            max-width: 780px; margin: 45px auto; padding: 20px 24px; box-sizing: border-box;
+            text-align: center; color: #444; line-height: 1.5;
+            background-color: rgba(255, 255, 255, 0.38);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .franja-pronto strong { display: block; font-size: 20px; color: var(--color-madera); margin-bottom: 4px; }
+
+        .pie {
+            max-width: 1200px; margin: 50px auto 20px; padding: 24px 30px; box-sizing: border-box;
+            text-align: center; color: #444;
+            background-color: rgba(255, 255, 255, 0.38);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .pie-titulo { font-family: 'fuentemadera', serif; font-size: 30px; color: var(--color-madera); margin: 0 0 4px; }
+        .pie p { margin: 4px 0; }
+        .pie-enlaces { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin: 14px 0 10px; }
+        .pie-enlaces a { color: var(--color-madera); font-weight: bold; text-decoration: none; }
+        .pie-enlaces a:hover { text-decoration: underline; }
+        .pie small { color: #666; }
+
+        .wsp-flotante {
+            display: none; position: fixed; right: 16px; bottom: 16px; z-index: 900;
+            width: 56px; height: 56px; border-radius: 50%;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+        }
+        .wsp-flotante img { width: 100%; height: 100%; display: block; border-radius: 50%; }
+        @media (max-width: 768px) { .wsp-flotante { display: block; } }
     </style>
 </head>
 <body>
@@ -288,13 +390,13 @@
 
 <p class="como-comprar">
     <strong>¿Cómo comprar?</strong> Toca el botón verde del producto y conversamos por WhatsApp para coordinar el pago y la entrega.
-    Los productos «A pedido» se fabrican por encargo: consúltanos.
+    Los productos «Hechos a pedido» se fabrican por encargo: consúltanos.
 </p>
 
 <div class="catalogo">
 
     <!-- Producto 1 -->
-    <div class="producto">
+    <div class="producto pronto">
         <div class="vendido-tag">VENDIDO</div>
         <div class="contenedor-img">
             <img loading="lazy" src="img/proximamente.webp" alt="Casita Bosque Claro"></div>
@@ -306,7 +408,7 @@
     </div>
 
     <!-- Producto 2 -->
-    <div class="producto">
+    <div class="producto pronto">
         <div class="vendido-tag">VENDIDO</div>
         <div class="contenedor-img">
             <img loading="lazy" src="img/proximamente.webp" alt="Casita Rústica Ambar"></div>
@@ -317,7 +419,7 @@
     </div>
 
     <!-- Producto 3 -->
-    <div class="producto">
+    <div class="producto pronto">
         <div class="vendido-tag">VENDIDO</div>
         <div class="contenedor-img">
             <img loading="lazy" src="img/proximamente.webp" alt="Casita Pastel"></div>
@@ -343,7 +445,7 @@
     </div>
 
     <!-- Producto 5 -->
-    <div class="producto">
+    <div class="producto pronto">
         <div class="vendido-tag">VENDIDO</div>
         <div class="contenedor-img">
             <img loading="lazy" src="img/proximamente.webp" alt="Casita Arcoíris"></div>
@@ -354,7 +456,7 @@
     </div>
 
     <!-- Producto 6 -->
-    <div class="producto">
+    <div class="producto pronto">
         <div class="vendido-tag">VENDIDO</div>
         <div class="contenedor-img">
             <img loading="lazy" src="img/proximamente.webp" alt="Casita Refugio Natural"></div>
@@ -365,7 +467,7 @@
     </div>
 
     <!-- Producto 7 -->
-    <div class="producto">
+    <div class="producto pronto">
         <div class="vendido-tag">VENDIDO</div>
         <div class="contenedor-img">
             <img loading="lazy" src="img/proximamente.webp" alt="Casita Dúplex"></div>
@@ -376,7 +478,7 @@
     </div>
 
     <!-- Producto 8 -->
-    <div class="producto">
+    <div class="producto pronto">
         <div class="vendido-tag">VENDIDO</div>
         <div class="contenedor-img">
             <img loading="lazy" src="img/proximamente.webp" alt="Casita Floral"></div>
@@ -387,7 +489,7 @@
     </div>
 
     <!-- Producto 9 -->
-    <div class="producto">
+    <div class="producto pronto">
         <div class="vendido-tag">VENDIDO</div>
         <div class="contenedor-img">
             <img loading="lazy" src="img/proximamente.webp" alt="Casita Colorada"></div>
@@ -398,7 +500,7 @@
     </div>
 
     <!-- Producto 10 -->
-    <div class="producto">
+    <div class="producto pronto">
         <div class="vendido-tag">VENDIDO</div>
         <div class="contenedor-img">
             <img loading="lazy" src="img/proximamente.webp" alt="Set Jardín"></div>
@@ -413,14 +515,14 @@
 <header class="banner-intermedio" style="position: static; transform: none;">
     <div class="titulo-principal" style="position: static; transform: none;">
         <h1>Otros Productos de Madera</h1>
-        <p>A PEDIDO!!!</p>
+        <p>Hechos a pedido: cuéntanos qué necesitas y lo fabricamos</p>
     </div>
 </header>
 
 <div class="catalogo">
 
     <!-- Producto 11 -->
-    <div class="producto">
+    <div class="producto pronto">
         <div class="vendido-tag">VENDIDO</div>
         <div class="contenedor-img">
             <img loading="lazy" src="img/proximamente.webp" alt="Jardinera Simple">
@@ -433,7 +535,7 @@
     </div>
 
     <!-- Producto 12 -->
-    <div class="producto">
+    <div class="producto pronto">
         <div class="vendido-tag">VENDIDO</div>
         <div class="contenedor-img">
             <img loading="lazy" src="img/proximamente.webp" alt="Jardinera de Banco"></div>
@@ -446,7 +548,7 @@
 
      
     <!-- Producto 13 -->
-    <div class="producto">
+    <div class="producto pronto">
         <div class="vendido-tag">VENDIDO</div>
         <div class="contenedor-img">
             <img loading="lazy" src="img/proximamente.webp" alt="Carretilla Pequeña"></div>
@@ -458,7 +560,7 @@
     </div>
 
     <!-- Producto 14 -->
-     <div class="producto">
+     <div class="producto pronto">
         <div class="vendido-tag">VENDIDO</div>
         <div class="contenedor-img">
             <img loading="lazy" src="img/proximamente.webp" alt="Carretilla Mediana"></div>
@@ -470,7 +572,7 @@
     </div>
 
     <!-- Producto 15 -->
-    <div class="producto">
+    <div class="producto pronto">
         <div class="vendido-tag">VENDIDO</div>
         <div class="contenedor-img">
             <img loading="lazy" src="img/proximamente.webp" alt="Banca Rústica Pequeña"></div>
@@ -512,7 +614,7 @@
     </div>
 
     <!-- Producto 18 -->
-    <div class="producto">
+    <div class="producto pronto">
         <div class="vendido-tag">VENDIDO</div>
         <div class="contenedor-img">
             <img loading="lazy" src="img/proximamente.webp" alt="Mesa Rústica Pequeña"></div>
@@ -524,7 +626,7 @@
     </div>
 
     <!-- Producto 19 -->
-   <div class="producto">
+   <div class="producto pronto">
         <div class="vendido-tag">VENDIDO</div>
         <div class="contenedor-img">
             <img loading="lazy" src="img/proximamente.webp" alt="Mesa Rústica Mediana"></div>
@@ -536,28 +638,41 @@
     </div>
 </div>
 
+<div class="franja-pronto">
+    <strong>Más creaciones en camino 🌿</strong>
+    Casitas, jardineras, carretillas, bancas y mesas. ¿Buscas algo especial? Escríbenos y lo conversamos.
+</div>
+
 <header class="banner-intermedio" style="position: static; transform: none;">
     <div class="titulo-principal" style="position: static; transform: none;">
         <h1>OTROS TRABAJOS</h1>
     </div>
 </header>
 
-<div class="catalogo">
+<div class="catalogo catalogo-carrusel">
 
-    <!-- Otros trabajos 1 -->
-    <div class="producto">
-        <div class="vendido-tag">VENDIDO</div>
-        <div class="contenedor-img">
-            <img loading="lazy" src="img/proximamente.webp" alt="Próximamente"></div>
-    </div>
-
-    <!-- Otros trabajos 2 -->
-    <div class="producto">
-        <div class="vendido-tag">VENDIDO</div>
-        <div class="contenedor-img">
-            <img loading="lazy" src="img/proximamente.webp" alt="Próximamente"></div>
+    <!-- Otros trabajos 1: CARRUSEL DE NAIPES v2 -->
+    <div class="naipes" data-naipes>
+        <div class="naipes-escena">
+            <div class="naipe" data-titulo="Cubierta para aire acondicionado"><img src="img/otros/covertor_aire.webp" alt="Cubierta para aire acondicionado"></div>
+        </div>
+        <div class="naipes-titulo"></div>
+        <div class="naipes-puntos"></div>
     </div>
 </div>
+
+<footer class="pie">
+    <p class="pie-titulo">Refugio Lumi</p>
+    <p>Hecho a mano en madera, con cariño.</p>
+    <div class="pie-enlaces">
+        <a href="https://wa.me/56988842513" target="_blank">WhatsApp +569 8884 2513</a>
+        <a href="https://instagram.com/refugio_lumi" target="_blank">Instagram @refugio_lumi</a>
+        <a href="mailto:contacto@refugiolumi.cl">contacto@refugiolumi.cl</a>
+    </div>
+    <small>&copy; 2026 Refugio Lumi</small>
+</footer>
+
+<a class="wsp-flotante" href="https://wa.me/56988842513?text=Hola%2C%20quisiera%20consultar%20por%20sus%20productos" target="_blank" aria-label="Escribir por WhatsApp"><img src="img/logo_wsp.webp" alt="WhatsApp"></a>
 
 <div class="lightbox" id="lightbox" onclick="this.classList.remove('activo')">
     <img class="lightbox-img" id="lightbox-img" src="">
@@ -569,6 +684,99 @@
             document.getElementById('lightbox-img').src = img.querySelector('img').src;
             document.getElementById('lightbox').classList.add('activo');
         });
+    });
+</script>
+
+
+<script>
+    /* ===== CARRUSEL DE NAIPES v2 (prueba) ===== */
+    const AUTOPLAY_MS = 5000; // 0 = sin avance automático
+    document.querySelectorAll('[data-naipes]').forEach(caja => {
+        const naipes = [...caja.querySelectorAll('.naipe')];
+        const puntos = caja.querySelector('.naipes-puntos');
+        const titulo = caja.querySelector('.naipes-titulo');
+        const n = naipes.length;
+        if (n === 1) caja.classList.add('uno');
+        let frente = -1, timer = null, x0 = null, arrastro = false;
+
+        naipes.forEach((_, k) => {
+            const p = document.createElement('button');
+            p.className = 'naipes-punto';
+            p.setAttribute('aria-label', 'Foto ' + (k + 1));
+            p.addEventListener('click', () => ir(k));
+            puntos.appendChild(p);
+        });
+
+        function ir(k, dir) {
+            const nuevo = (k + n) % n;
+            if (nuevo === frente) return;
+            const anterior = frente >= 0 ? naipes[frente] : null;
+            dir = dir || 1;
+            frente = nuevo;
+
+            // la que estaba al frente vuela hacia un lado y luego se va al fondo
+            if (anterior) {
+                const clase = dir > 0 ? 'sale-izq' : 'sale-der';
+                anterior.style.transition = '';
+                anterior.classList.add(clase);
+                setTimeout(() => anterior.classList.remove(clase), 280);
+            }
+            naipes.forEach((el, j) => {
+                const d = (j - frente + n) % n;           // 0 = al frente
+                el.dataset.pos = d === 0 ? '0' : d === 1 ? '1' : d === n - 1 ? '2' : 'oculta';
+                el.style.removeProperty('--rx'); el.style.removeProperty('--ry');
+            });
+            puntos.querySelectorAll('.naipes-punto').forEach((p, j) => p.classList.toggle('activo', j === frente));
+
+            titulo.classList.add('cambiando');
+            setTimeout(() => { titulo.textContent = naipes[frente].dataset.titulo; titulo.classList.remove('cambiando'); }, 200);
+            reiniciar();
+        }
+        function reiniciar() {
+            clearInterval(timer);
+            if (AUTOPLAY_MS > 0 && n > 1) timer = setInterval(() => ir(frente + 1, 1), AUTOPLAY_MS);
+        }
+
+        // Tocar: la del frente se amplía; una de atrás pasa al frente
+        naipes.forEach((el, j) => el.addEventListener('click', () => {
+            if (arrastro) return;
+            if (j === frente) {
+                document.getElementById('lightbox-img').src = el.querySelector('img').src;
+                document.getElementById('lightbox').classList.add('activo');
+            } else {
+                ir(j, el.dataset.pos === '2' ? -1 : 1);
+            }
+        }));
+
+        // Inclinación suave de la tarjeta del frente según el mouse
+        caja.addEventListener('mousemove', e => {
+            const el = naipes[frente]; if (!el) return;
+            const r = el.getBoundingClientRect();
+            const px = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+            const py = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+            const dentro = Math.abs(px) <= 1.2 && Math.abs(py) <= 1.2;
+            el.style.transition = 'transform 0.12s ease-out, box-shadow 0.5s';
+            el.style.setProperty('--rx', (dentro ? px * 7 : 0) + 'deg');
+            el.style.setProperty('--ry', (dentro ? -py * 7 : 0) + 'deg');
+        });
+        caja.addEventListener('mouseleave', () => {
+            const el = naipes[frente]; if (!el) return;
+            el.style.transition = '';
+            el.style.removeProperty('--rx'); el.style.removeProperty('--ry');
+            reiniciar();
+        });
+        caja.addEventListener('mouseenter', () => clearInterval(timer));
+
+        // Deslizar con el dedo / mouse
+        caja.addEventListener('pointerdown', e => { x0 = e.clientX; arrastro = false; });
+        caja.addEventListener('pointerup', e => {
+            if (x0 === null) return;
+            const dx = e.clientX - x0; x0 = null;
+            if (Math.abs(dx) > 40) { arrastro = true; ir(dx < 0 ? frente + 1 : frente - 1, dx < 0 ? 1 : -1); }
+        });
+
+        ir(0);
+        titulo.textContent = naipes[0].dataset.titulo;
     });
 </script>
 
