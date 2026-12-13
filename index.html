@@ -270,7 +270,12 @@
             padding: 12px 0 18px;
             touch-action: pan-y; user-select: none;
             overflow: hidden;
-            background: transparent;
+            background-color: rgba(255, 255, 255, 0.38);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
         /* escena: aquí viven las fotos apiladas (el texto va debajo, nunca encima) */
         .naipes-escena { position: relative; aspect-ratio: 360 / 250; perspective: 900px; }
@@ -278,13 +283,11 @@
             position: absolute; left: 50%; top: 50%; width: 66%;
             aspect-ratio: 370 / 250;        /* mismo formato que las fotos de las tarjetas */
             border-radius: 14px; overflow: hidden; cursor: pointer;
-            border: 3px solid #fff;
-            background: #fff;
             box-shadow: 0 6px 18px rgba(0,0,0,0.28);
             transition: transform 0.55s cubic-bezier(.4,.1,.2,1), opacity 0.5s, box-shadow 0.5s;
             will-change: transform;
         }
-        .naipe img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 11px; -webkit-user-drag: none; pointer-events: none; }
+        .naipe img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 0; -webkit-user-drag: none; pointer-events: none; }
         .naipe[data-pos="0"] { transform: translate(-50%, -50%) scale(1.06) rotateX(var(--ry, 0deg)) rotateY(var(--rx, 0deg)); z-index: 3; box-shadow: 0 12px 28px rgba(0,0,0,0.35); }
         .naipe[data-pos="1"] { transform: translate(calc(-50% + var(--off)), -46%) rotate(8deg) scale(0.92); z-index: 2; }
         .naipe[data-pos="2"] { transform: translate(calc(-50% - var(--off)), -46%) rotate(-8deg) scale(0.92); z-index: 1; }
@@ -296,7 +299,6 @@
             min-height: 2.4em; padding: 0 6%;
             display: flex; align-items: center; justify-content: center; text-align: center;
             font-size: 18px; font-weight: bold; line-height: 1.2; color: var(--color-madera);
-            text-shadow: 0 0 6px rgba(255,255,255,0.9), 0 0 12px rgba(255,255,255,0.8);
             transition: opacity 0.25s;
         }
         .naipes-titulo.cambiando { opacity: 0; }
@@ -304,7 +306,7 @@
         .naipes-punto { width: 9px; height: 9px; border-radius: 50%; border: none; padding: 0; background: rgba(93,64,55,0.35); cursor: pointer; }
         .naipes-punto.activo { background: #5d4037; transform: scale(1.25); }
         /* con una sola foto: recuadro más angosto y sin controles */
-        .naipes.uno { max-width: 420px; margin: 0 auto; overflow: visible; }
+        .naipes.uno { max-width: 420px; margin: 0 auto; }
         .naipes.uno .naipes-escena { aspect-ratio: 420 / 290; }
         .naipes.uno .naipe { width: 88%; }
         .naipes.uno .naipes-puntos { display: none; }
