@@ -38,7 +38,7 @@ window.REFUGIO = {
             categoria: 'bancas',
             nombre: 'Banca Rústica Respaldo',
             detalle: 'Madera de pino · Método Yakisugi · 120 cm de largo',
-            precio: 87990,
+            precio: 88990,
             estado: 'a-pedido',
             fotos: ['img/productos/banca-rustica-respaldo.webp']
         },
