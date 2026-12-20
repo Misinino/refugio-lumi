@@ -29,7 +29,7 @@ window.REFUGIO = {
             categoria: 'casitas',
             nombre: 'Casita Jardín Alto',
             detalle: 'Madera envejecida (no incluye flores)',
-            precio: 54990,
+            precio: 64990,
             estado: 'vendido',
             fotos: ['img/productos/casita-jardin-alto.webp']
         },
@@ -38,7 +38,7 @@ window.REFUGIO = {
             categoria: 'bancas',
             nombre: 'Banca Rústica Respaldo',
             detalle: 'Madera de pino · Método Yakisugi · 120 cm de largo',
-            precio: 75000,
+            precio: 88990,
             estado: 'a-pedido',
             fotos: ['img/productos/banca-rustica-respaldo.webp']
         },
