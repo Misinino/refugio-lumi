@@ -2,784 +2,282 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Refugio Lumi - Casitas de Pájaro</title>
-    <meta name="description" content="Casitas de pájaro artesanales y productos de madera hechos a mano. Refugio Lumi.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Refugio Lumi · Casitas de pájaros, bancas y sillones de madera hechos a mano</title>
+    <meta name="description" content="Casitas de pájaros, bancas y sillones de madera hechos a mano, una pieza a la vez. También trabajos a medida. Refugio Lumi.">
+    <meta name="theme-color" content="#f5f0e4">
+    <link rel="canonical" href="https://refugiolumi.cl/">
     <link rel="icon" type="image/png" href="img/favicon.png">
     <link rel="apple-touch-icon" href="img/favicon.png">
+
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Refugio Lumi - Casitas de Pájaro">
-    <meta property="og:description" content="Casitas de pájaro artesanales y productos de madera hechos a mano.">
+    <meta property="og:locale" content="es_CL">
+    <meta property="og:title" content="Refugio Lumi · Madera hecha a mano">
+    <meta property="og:description" content="Casitas de pájaros, bancas y sillones de madera, una pieza a la vez. También trabajos a medida.">
     <meta property="og:url" content="https://refugiolumi.cl/">
     <meta property="og:image" content="https://refugiolumi.cl/img/vista_previa.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <style>
-        /* 1. CARGA DE FUENTE */
-        @font-face {
-            font-family: 'fuentemadera';
-            src: url('fonts/WoodCabin.ttf');
-        }
 
-        :root {
-            --color-madera: #5d4037;
-            --color-fondo: #f4f1ea;
-            --rojo-vendido: #d32f2f;
-        }
+    <link rel="stylesheet" href="css/estilos.css">
+    <script>document.documentElement.classList.add('js');</script>
 
-        /* 2. FONDO CON PATRÓN Y DESENFOQUE */
-        body {
-            margin: 0;
-            padding: 20px;
-            font-family: 'Tahoma', sans-serif;
-            color: #333;
-            background-color: var(--color-fondo); 
-        }
-
-        body::before {
-            content: "";
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            background-image: url('img/patron.webp'); 
-            background-repeat: repeat;
-            background-size: 300px;
-            filter: blur(4px); /* Desenfoque del fondo pajaritos */
-            transform: scale(1.05); /* Evita bordes blancos */
-        }
-
-       /* 3. HEADER EFECTO CRISTAL (ACTUALIZADO PARA IPAD) */
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 40px;
-            
-            background-color: rgba(255, 255, 255, 0.38); 
-            backdrop-filter: blur(15px); 
-            -webkit-backdrop-filter: blur(15px);
-            
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            border-radius: 20px;
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
-            
-            margin: 10px auto 50px auto; 
-            max-width: 1200px;
-            position: relative;
-            overflow: hidden;
-            /* Quitamos min-height fijo para que respete el contenido */
-            gap: 20px; 
-            flex-wrap: wrap; /* Importante para que baje en pantallas chicas */
-        }
-
-        /* 4. LOGO Y TEXTOS (CORREGIDO) */
-        .logo-superior {
-            width: 250px; /* Tamaño más controlado */
-            height: auto;
-            z-index: 10;
-            margin-left: -75px; /* Ajuste de margen para simetría */
-            flex-shrink: 0; /* Evita que el logo se achique */
-        }
-
-        .titulo-principal {
-            /* Eliminamos la posición absoluta que causaba el choque */
-            flex: 1; /* Hace que el título ocupe el centro */
-            text-align: center;
-            min-width: 300px; /* Evita que el texto se apriete mucho */
-        }
-
-        h1 { 
-            font-family: 'fuentemadera', serif;
-            color: var(--color-madera); 
-            margin: 0; 
-            font-size: clamp(35px, 5vw, 60px); /* Tamaño fluido: se achica solo si no cabe */
-            letter-spacing: 5px; 
-        }
-
-        header p {
-            font-size: clamp(16px, 2vw, 24px); /* Texto descriptivo más equilibrado */
-            color: #555; /* Un poco más oscuro para que se lea mejor sobre el fondo claro */
-            margin: 5px 0 0 0;
-            font-family: 'Tahoma', sans-serif;
-        }
-        
-        .banner-intermedio {
-            margin-top: 60px !important; /* Separa el banner de las tarjetas de arriba */
-            margin-bottom: 40px !important; /* Separa el banner de las tarjetas de abajo */
-        }
-        
-        .contacto-header {
-            text-align: right;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            z-index: 10;
-            flex-shrink: 0;
-        }
-
-        .item-contacto {
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            gap: 8px;
-            text-decoration: none;
-            color: #333;
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        .icono-redes {
-            width: 26px;
-            height: 26px;
-        }
-
-        /* AVISO: CÓMO COMPRAR */
-        .como-comprar {
-            max-width: 1200px;
-            margin: -25px auto 35px auto;
-            padding: 12px 24px;
-            box-sizing: border-box;
-            text-align: center;
-            font-size: 15px;
-            line-height: 1.5;
-            color: #444;
-            background-color: rgba(255, 255, 255, 0.35);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            border-radius: 12px;
-        }
-        .como-comprar strong { color: var(--color-madera); }
-
-        /* 5. TARJETAS DE PRODUCTO (CRISTAL 0.2) */
-        .catalogo {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 370px));
-            justify-content: center;
-            gap: 25px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .producto {
-            background-color: rgba(255, 255, 255, 0.38);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            transition: transform 0.3s;
-        }
-
-        .producto:hover { transform: translateY(-10px); }
-
-        .contenedor-img { width: 100%; height: 250px; cursor: pointer; }
-        .contenedor-img img { width: 100%; height: 100%; object-fit: cover; }
-
-        .info { padding: 15px; text-align: center; }
-        h3 { font-size: 20px; color: var(--color-madera); margin: 10px 0; }
-        .precio { font-size: 1.5rem; font-weight: bold; color: var(--color-madera); }
-
-        /* VENDIDO */
-        .vendido-tag {
-            display: none;
-            position: absolute;
-            top: 10px; left: 10px;
-            background: var(--rojo-vendido);
-            color: white;
-            padding: 5px 12px;
-            border-radius: 4px;
-            font-weight: bold;
-            z-index: 5;
-        }
-        .producto.vendido .vendido-tag { display: block; }
-        .producto.vendido .contenedor-img img { filter: grayscale(1) opacity(0.6); }
-
-        /* Cinta inferior en productos vendidos */
-        .producto.vendido .contenedor-img { position: relative; }
-        .producto.vendido .contenedor-img::after {
-            content: "Pronto repondremos stock \1F33F";
-            position: absolute;
-            left: 0; right: 0; bottom: 0;
-            padding: 9px 10px;
-            background: rgba(46, 125, 91, 0.92);
-            color: white;
-            text-align: center;
-            font-size: 13px;
-            font-weight: bold;
-            letter-spacing: 0.4px;
-            pointer-events: none;
-        }
-
-        /* WHATSAPP */
-        .boton-whatsapp {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: #25d366;
-            color: white;
-            text-decoration: none;
-            padding: 6px 14px;
-            font-size: 13px;
-            font-weight: bold;
-            border-radius: 20px;
-            margin-top: 8px;
-        }
-        .boton-whatsapp img { width: 18px; height: 18px; }
-        .producto.vendido .boton-whatsapp { display: none; } /* si esta vendido, no se muestra */
-
-        /* ZOOM */
-        .lightbox {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.7);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-        }
-        .lightbox.activo { display: flex; }
-        .lightbox-img { max-width: 90%; max-height: 90%; }
-
-        @media (max-width: 1024px) {
-            header { 
-                flex-direction: column; 
-                padding: 30px 20px; 
-                text-align: center; 
-            }
-            .contacto-header { 
-                align-items: center; 
-                text-align: center; 
-            }
-            .item-contacto { 
-                justify-content: center; 
-            }
-            .logo-superior {
-                margin: 0 auto;
-            }
-        }
-    
-        /* ===== CARRUSEL DE NAIPES v2 (prueba) ===== */
-        .catalogo.catalogo-carrusel { display: block; max-width: 780px; }
-        .naipes {
-            --off: 12%;                      /* cuánto asoman las tarjetas de atrás */
-            display: flex; flex-direction: column;
-            padding: 12px 0 18px;
-            touch-action: pan-y; user-select: none;
-            overflow: hidden;
-            background-color: rgba(255, 255, 255, 0.38);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
-        /* escena: aquí viven las fotos apiladas (el texto va debajo, nunca encima) */
-        .naipes-escena { position: relative; aspect-ratio: 360 / 250; perspective: 900px; }
-        .naipe {
-            position: absolute; left: 50%; top: 50%; width: 66%;
-            aspect-ratio: 370 / 250;        /* mismo formato que las fotos de las tarjetas */
-            border-radius: 14px; overflow: hidden; cursor: pointer;
-            box-shadow: 0 6px 18px rgba(0,0,0,0.28);
-            transition: transform 0.55s cubic-bezier(.4,.1,.2,1), opacity 0.5s, box-shadow 0.5s;
-            will-change: transform;
-        }
-        .naipe img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 0; -webkit-user-drag: none; pointer-events: none; }
-        .naipe[data-pos="0"] { transform: translate(-50%, -50%) scale(1.06) rotateX(var(--ry, 0deg)) rotateY(var(--rx, 0deg)); z-index: 3; box-shadow: 0 12px 28px rgba(0,0,0,0.35); }
-        .naipe[data-pos="1"] { transform: translate(calc(-50% + var(--off)), -46%) rotate(8deg) scale(0.92); z-index: 2; }
-        .naipe[data-pos="2"] { transform: translate(calc(-50% - var(--off)), -46%) rotate(-8deg) scale(0.92); z-index: 1; }
-        .naipe[data-pos="oculta"] { transform: translate(-50%, -50%) scale(0.85); opacity: 0; z-index: 0; pointer-events: none; }
-        /* la tarjeta que sale vuela hacia un lado antes de irse al fondo */
-        .naipe.sale-izq { transform: translate(-125%, -50%) rotate(-14deg) scale(1.06) !important; z-index: 4 !important; }
-        .naipe.sale-der { transform: translate(25%, -50%) rotate(14deg) scale(1.06) !important; z-index: 4 !important; }
-        .naipes-titulo {
-            min-height: 2.4em; padding: 0 6%;
-            display: flex; align-items: center; justify-content: center; text-align: center;
-            font-size: 18px; font-weight: bold; line-height: 1.2; color: var(--color-madera);
-            transition: opacity 0.25s;
-        }
-        .naipes-titulo.cambiando { opacity: 0; }
-        .naipes-puntos { display: flex; justify-content: center; gap: 7px; margin-top: 8px; }
-        .naipes-punto { width: 9px; height: 9px; border-radius: 50%; border: none; padding: 0; background: rgba(93,64,55,0.35); cursor: pointer; }
-        .naipes-punto.activo { background: #5d4037; transform: scale(1.25); }
-        /* con una sola foto: recuadro más angosto y sin controles */
-        .naipes.uno { max-width: 520px; margin: 0 auto; padding: 16px 0 20px; }
-        .naipes.uno .naipes-escena { aspect-ratio: 360 / 235; }
-        .naipes.uno .naipe { width: min(370px, 78%); }
-        .naipes.uno .naipes-puntos { display: none; }
-        /* pantallas anchas: fotos del mismo tamaño que las de las tarjetas (370 x 250) */
-        @media (min-width: 640px) {
-            .naipes { --off: 31%; padding: 16px 0 22px; }
-            .naipes-escena { aspect-ratio: 780 / 330; }
-            .naipe { width: min(370px, 47%); }
-            .naipes.uno { padding: 20px 0 24px; }
-            .naipes.uno .naipes-escena { aspect-ratio: 520 / 288; }
-            .naipes.uno .naipe { width: min(370px, 75%); }
-        }
-
-        /* ===== MEJORAS ESTÉTICAS (prueba) ===== */
-        .producto.pronto { display: none; }              /* para mostrarla: quitar la clase "pronto" */
-        .precio { display: block; }
-        .boton-whatsapp { display: flex; width: max-content; min-width: 150px; justify-content: center; margin: 10px auto 0; }
-        /* botones alineados abajo aunque las descripciones tengan distinto largo */
-        .catalogo .producto:not(.naipes) { display: flex; flex-direction: column; }
-        .catalogo .producto.pronto { display: none; }
-        .catalogo .producto .info { flex: 1; display: flex; flex-direction: column; }
-        .catalogo .producto .info .boton-whatsapp { margin-top: auto; }
-        .catalogo .producto .info .precio { margin-bottom: 10px; }
-
-        .franja-pronto {
-            max-width: 780px; margin: 45px auto; padding: 20px 24px; box-sizing: border-box;
-            text-align: center; color: #444; line-height: 1.5;
-            background-color: rgba(255, 255, 255, 0.38);
-            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
-        .franja-pronto strong { display: block; font-size: 20px; color: var(--color-madera); margin-bottom: 4px; }
-
-        .pie {
-            max-width: 1200px; margin: 50px auto 20px; padding: 24px 30px; box-sizing: border-box;
-            text-align: center; color: #444;
-            background-color: rgba(255, 255, 255, 0.38);
-            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
-        .pie-titulo { font-family: 'fuentemadera', serif; font-size: 30px; color: var(--color-madera); margin: 0 0 4px; }
-        .pie p { margin: 4px 0; }
-        .pie-enlaces { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin: 14px 0 10px; }
-        .pie-enlaces a { color: var(--color-madera); font-weight: bold; text-decoration: none; }
-        .pie-enlaces a:hover { text-decoration: underline; }
-        .pie small { color: #666; }
-
-        .wsp-flotante {
-            display: none; position: fixed; right: 16px; bottom: 16px; z-index: 900;
-            width: 56px; height: 56px; border-radius: 50%;
-            box-shadow: 0 4px 14px rgba(0,0,0,0.35);
-        }
-        .wsp-flotante img { width: 100%; height: 100%; display: block; border-radius: 50%; }
-        @media (max-width: 768px) { .wsp-flotante { display: block; } }
-    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Refugio Lumi",
+      "url": "https://refugiolumi.cl/",
+      "logo": "https://refugiolumi.cl/img/favicon.png",
+      "email": "contacto@refugiolumi.cl",
+      "telephone": "+56988842513",
+      "sameAs": ["https://www.instagram.com/refugio_lumi"]
+    }
+    </script>
 </head>
 <body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
 
-<header>
-    <img src="img/casitas_logo.webp" alt="Logo" class="logo-superior">
-    <div class="titulo-principal">
-        <h1>REFUGIO LUMI</h1>
-        <p>Productos de madera, casitas de pájaro artesanales y más...</p>
-    </div>
-    <div class="contacto-header">
-        <a href="https://wa.me/56988842513" target="_blank" class="item-contacto">
-            <span>+569 8884 2513</span>
-            <img src="img/logo_wsp.webp" alt="WhatsApp" class="icono-redes">
+<!-- ============ CABECERA ============ -->
+<header class="cabecera">
+    <div class="cabecera-in">
+        <a class="marca" href="#inicio" aria-label="Refugio Lumi, ir al inicio">
+            <img src="img/dibujos/lumi-casita.webp" width="46" height="41" alt="">
+            <span>Refugio Lumi</span>
         </a>
-        <a href="https://instagram.com/refugio_lumi" target="_blank" class="item-contacto">
-            <span>@refugio_lumi</span>
-            <img src="img/logo_instagram.webp" alt="Instagram" class="icono-redes">
-        </a>
-        <a href="mailto:contacto@refugiolumi.cl" class="item-contacto">
-            <span>contacto@refugiolumi.cl</span>
-            <svg class="icono-redes" viewBox="0 0 24 24" fill="none" stroke="#5a3e2b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Correo"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg>
-        </a>
+
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+            <span class="menu-btn-txt">Menú</span>
+            <span class="menu-btn-raya" aria-hidden="true"></span>
+        </button>
+
+        <nav id="menu" class="menu" aria-label="Principal">
+            <a href="#catalogo">Catálogo</a>
+            <a href="#a-pedido">A pedido</a>
+            <a href="#lumi">Lumi</a>
+            <a href="#preguntas">Preguntas</a>
+            <a class="btn btn-chico btn-wsp" data-wa="Hola, quisiera consultar por sus productos" href="https://wa.me/56988842513" target="_blank" rel="noopener">
+                <img src="img/logo_wsp.webp" width="22" height="22" alt="">Escríbeme
+            </a>
+        </nav>
     </div>
 </header>
 
-<p class="como-comprar">
-    <strong>¿Cómo comprar?</strong> Toca el botón verde del producto y conversamos por WhatsApp para coordinar el pago y la entrega.
-    Los productos «Hechos a pedido» se fabrican por encargo: consúltanos.
-</p>
+<main id="contenido">
 
-<div class="catalogo">
+<!-- ============ INICIO ============ -->
+<section class="hero" id="inicio">
+    <div class="envoltura hero-grid">
+        <div class="hero-texto">
+            <p class="sobretitulo">Taller de madera · Hecho a mano</p>
+            <h1>Un <span class="subrayado">refugio<svg viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 40 3, 78 12, 118 6 S 190 3, 217 8"/></svg></span> hecho a mano para cada rincón.</h1>
+            <p class="bajada">Casitas para que los pájaros vuelvan al jardín, y bancas y sillones para que tú también te quedes un rato mirándolos. Madera trabajada despacio, una pieza a la vez.</p>
+            <div class="hero-botones">
+                <a class="btn btn-primario" href="#catalogo">Ver el catálogo</a>
+                <a class="btn btn-wsp-borde" data-wa="Hola, me gustaría conversar sobre una pieza de madera" href="https://wa.me/56988842513" target="_blank" rel="noopener">
+                    <img src="img/logo_wsp.webp" width="22" height="22" alt="">Hablemos por WhatsApp
+                </a>
+            </div>
+            <ul class="hero-sellos">
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l3-1 10-10-2-2L6 16l-1 3zM14 8l2 2"/></svg>Hecho a mano</li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.4 5 5.4.7-4 3.8 1 5.4L12 15.3 7.2 17.9l1-5.4-4-3.8 5.4-.7z"/></svg>Piezas con carácter propio</li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7zM7 19a1.8 1.8 0 100-.01M17 19a1.8 1.8 0 100-.01"/></svg>Entrega a coordinar</li>
+            </ul>
+        </div>
 
-    <!-- Producto 1 -->
-    <div class="producto pronto">
-        <div class="vendido-tag">VENDIDO</div>
-        <div class="contenedor-img">
-            <img loading="lazy" src="img/proximamente.webp" alt="Casita Bosque Claro"></div>
-        <div class="info">
-            <h3>Casita Bosque Claro</h3>
-            <p>Próximamente</p>
-            <span class="precio">---</span>
+        <div class="hero-visual">
+            <figure class="hero-foto">
+                <img src="img/productos/casita-jardin-alto.webp" width="800" height="800" fetchpriority="high"
+                     alt="Casita de pájaros azul sobre un soporte de madera con macetas de flores, en un jardín al sol">
+            </figure>
+            <div class="nota" aria-label="Lumi supervisa el taller">
+                <img src="img/dibujos/lumi-carpintero.webp" width="437" height="350"
+                     alt="Dibujo a lápiz de Lumi, un gato con lentes de seguridad serruchando madera en el taller">
+                <p>Lumi supervisa cada pieza.</p>
+            </div>
+            <svg class="sello-giro" viewBox="0 0 120 120" aria-hidden="true">
+                <defs><path id="circ" d="M60 60 m-36 0 a36 36 0 1 1 72 0 a36 36 0 1 1 -72 0"/></defs>
+                <circle cx="60" cy="60" r="57" class="sello-fondo"/>
+                <g class="sello-texto"><text><textPath href="#circ" startOffset="0" textLength="224" lengthAdjust="spacing">HECHO A MANO · REFUGIO LUMI · HECHO A MANO ·</textPath></text></g>
+                <path class="sello-casa" d="M42 70V54l18-14 18 14v16zM54 70V60h12v10"/>
+            </svg>
         </div>
     </div>
+</section>
 
-    <!-- Producto 2 -->
-    <div class="producto pronto">
-        <div class="vendido-tag">VENDIDO</div>
-        <div class="contenedor-img">
-            <img loading="lazy" src="img/proximamente.webp" alt="Casita Rústica Ambar"></div>
-        <div class="info">
-            <h3>Casita Rústica Ambar</h3>
-            <p>Próximamente</p>
-            <span class="precio">---</span></div>
+<!-- ============ FILOSOFÍA ============ -->
+<section class="seccion" id="filosofia">
+    <div class="envoltura">
+        <header class="titulo-seccion reveal">
+            <p class="sobretitulo">Cómo trabajo</p>
+            <h2>Despacio, a mano y con madera que envejece bien.</h2>
+        </header>
+
+        <div class="principios">
+            <article class="principio reveal">
+                <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 38l4-1 22-22-3-3L9 34zM28 12l8 8M10 41h28"/></svg>
+                <h3>Una pieza a la vez</h3>
+                <p>Cada casita, banca o sillón se corta, se arma y se termina en el taller. Sin producción en serie: por eso no hay dos iguales.</p>
+            </article>
+            <article class="principio reveal">
+                <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6c8 6 12 12 12 19a12 12 0 01-24 0c0-7 4-13 12-19zM24 18v24M24 28l-6-5M24 33l6-5"/></svg>
+                <h3>Madera con historia</h3>
+                <p>Trabajo con pino y acabados que dejan ver la veta: madera envejecida, o quemada con el método Yakisugi. Con los años no se gasta, se pone más bonita.</p>
+            </article>
+            <article class="principio reveal">
+                <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 25L24 9l17 16M12 22v17h24V22M20 39V29h8v10"/></svg>
+                <h3>Un refugio para cada rincón</h3>
+                <p>Las casitas invitan a los pájaros al jardín; las bancas y los sillones, a las personas a quedarse un rato a mirarlos.</p>
+            </article>
+        </div>
     </div>
+</section>
 
-    <!-- Producto 3 -->
-    <div class="producto pronto">
-        <div class="vendido-tag">VENDIDO</div>
-        <div class="contenedor-img">
-            <img loading="lazy" src="img/proximamente.webp" alt="Casita Pastel"></div>
-        <div class="info">
-            <h3>Casita Pastel</h3>
-            <p>Próximamente</p>
-            <span class="precio">----</span></div>
+<svg class="divisor" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 22 C 90 10, 180 32, 280 20 S 470 10, 560 21 M640 21 C 720 10, 810 32, 920 20 S 1110 12, 1200 22"/>
+    <path class="divisor-pajaro" d="M582 20q8-11 18 0q10-11 18 0"/>
+</svg>
+
+<!-- ============ CATÁLOGO ============ -->
+<section class="seccion" id="catalogo">
+    <div class="envoltura">
+        <header class="titulo-seccion reveal">
+            <p class="sobretitulo">Catálogo</p>
+            <h2>Lo que hay en el taller.</h2>
+            <p class="bajada">Cada pieza se coordina directo conmigo por WhatsApp: confirmamos disponibilidad, pago y entrega.</p>
+        </header>
+
+        <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo" hidden></div>
+        <div class="grilla" id="grilla" aria-live="polite"></div>
+
+        <noscript>
+            <p class="aviso-js">Para ver el catálogo necesitas activar JavaScript. Mientras tanto, escríbeme por
+                <a href="https://wa.me/56988842513">WhatsApp</a> y te cuento qué tengo disponible.</p>
+        </noscript>
     </div>
+</section>
 
-    <!-- Producto 4 -->
-    <div class="producto vendido">
-        <div class="vendido-tag">VENDIDO</div>
-        <div class="contenedor-img">
-            <img loading="lazy" src="img/casas/casa_jardin_alto.webp" alt="Casita Jardín Alto"></div>
-        <div class="info">
-            <h3>Casita Jardín Alto</h3>
-            <p>Madera envejecida (no incluye flores)</p>
-            <span class="precio">$54.990</span>
-            <a href="https://wa.me/56988842513?text=Hola%2C%20quiero%20comprar%20la%20Casita%20Jard%C3%ADn%20Alto" target="_blank" class="boton-whatsapp">
-                <img src="img/logo_wsp.webp" alt=""> Comprar
+<!-- ============ A PEDIDO ============ -->
+<section class="seccion banda" id="a-pedido">
+    <div class="envoltura pedido-grid">
+        <div class="pedido-texto reveal">
+            <p class="sobretitulo">Trabajos a medida</p>
+            <h2>¿Tienes algo en mente? Lo fabrico para ti.</h2>
+            <p class="bajada">Una cubierta, una banca de otra medida, una casita distinta. Si se puede hacer en madera, conversemos.</p>
+
+            <ol class="pasos">
+                <li><span class="paso-num">1</span><div><h3>Cuéntame tu idea</h3><p>Medidas, dónde irá y para qué la quieres. Con una foto del lugar, mejor.</p></div></li>
+                <li><span class="paso-num">2</span><div><h3>Te propongo diseño y precio</h3><p>Te muestro cómo la veo y cuánto cuesta, antes de empezar.</p></div></li>
+                <li><span class="paso-num">3</span><div><h3>La fabrico y coordinamos la entrega</h3><p>Te aviso el plazo y cuando esté lista, vemos cómo te llega.</p></div></li>
+            </ol>
+
+            <a class="btn btn-primario btn-wsp" data-wa="Hola, quisiera cotizar un trabajo a medida" href="https://wa.me/56988842513" target="_blank" rel="noopener">
+                <img src="img/logo_wsp.webp" width="22" height="22" alt="">Contarte mi idea
             </a>
         </div>
+
+        <div class="pedido-galeria reveal" id="trabajos" aria-label="Trabajos a medida"></div>
     </div>
+</section>
 
-    <!-- Producto 5 -->
-    <div class="producto pronto">
-        <div class="vendido-tag">VENDIDO</div>
-        <div class="contenedor-img">
-            <img loading="lazy" src="img/proximamente.webp" alt="Casita Arcoíris"></div>
-        <div class="info">
-            <h3>Casita Arcoíris</h3>
-            <p>Próximamente</p>
-            <span class="precio">----</span></div>
-    </div>
-
-    <!-- Producto 6 -->
-    <div class="producto pronto">
-        <div class="vendido-tag">VENDIDO</div>
-        <div class="contenedor-img">
-            <img loading="lazy" src="img/proximamente.webp" alt="Casita Refugio Natural"></div>
-        <div class="info">
-            <h3>Casita Refugio Natural</h3>
-            <p>Próximamente</p>
-            <span class="precio">----</span></div>
-    </div>
-
-    <!-- Producto 7 -->
-    <div class="producto pronto">
-        <div class="vendido-tag">VENDIDO</div>
-        <div class="contenedor-img">
-            <img loading="lazy" src="img/proximamente.webp" alt="Casita Dúplex"></div>
-        <div class="info">
-            <h3>Casita Dúplex</h3>
-            <p>Próximamente</p>
-            <span class="precio">----</span></div>
-    </div>
-
-    <!-- Producto 8 -->
-    <div class="producto pronto">
-        <div class="vendido-tag">VENDIDO</div>
-        <div class="contenedor-img">
-            <img loading="lazy" src="img/proximamente.webp" alt="Casita Floral"></div>
-        <div class="info">
-            <h3>Casita Floral</h3>
-            <p>Próximamente</p>
-            <span class="precio">----</span></div>
-    </div>
-
-    <!-- Producto 9 -->
-    <div class="producto pronto">
-        <div class="vendido-tag">VENDIDO</div>
-        <div class="contenedor-img">
-            <img loading="lazy" src="img/proximamente.webp" alt="Casita Colorada"></div>
-        <div class="info">
-            <h3>Casita Colorada</h3>
-            <p>Próximamente</p>
-            <span class="precio">----</span></div>
-    </div>
-
-    <!-- Producto 10 -->
-    <div class="producto pronto">
-        <div class="vendido-tag">VENDIDO</div>
-        <div class="contenedor-img">
-            <img loading="lazy" src="img/proximamente.webp" alt="Set Jardín"></div>
-        <div class="info">
-            <h3>Set Jardín</h3>
-            <p>Próximamente</p>
-            <span class="precio">----</span></div>
-    </div>
-
-</div>
-
-<header class="banner-intermedio" style="position: static; transform: none;">
-    <div class="titulo-principal" style="position: static; transform: none;">
-        <h1>Otros Productos de Madera</h1>
-        <p>Hechos a pedido: cuéntanos qué necesitas y lo fabricamos</p>
-    </div>
-</header>
-
-<div class="catalogo">
-
-    <!-- Producto 11 -->
-    <div class="producto pronto">
-        <div class="vendido-tag">VENDIDO</div>
-        <div class="contenedor-img">
-            <img loading="lazy" src="img/proximamente.webp" alt="Jardinera Simple">
-        </div>
-        <div class="info">
-            <h3>Jardinera Simple</h3>
-            <p>Próximamente</p>
-            <span class="precio">----</span>
+<!-- ============ LUMI ============ -->
+<section class="seccion" id="lumi">
+    <div class="envoltura lumi-grid">
+        <figure class="lumi-dibujo reveal">
+            <img src="img/dibujos/lumi-carpintero.webp" width="437" height="350" loading="lazy"
+                 alt="Dibujo a lápiz de Lumi, un gato con lentes de seguridad serruchando madera entre casitas de pájaros">
+        </figure>
+        <div class="lumi-texto reveal">
+            <p class="sobretitulo">El nombre</p>
+            <h2>¿Quién es Lumi?</h2>
+            <p>Lumi es mi gato. Este taller lleva su nombre porque un refugio es eso: un lugar tranquilo al que uno quiere volver.</p>
+            <p>Cada pieza que sale de aquí intenta ser lo mismo, para los pájaros, para el jardín y para quien se sienta a mirarlos. Por eso las hago despacio, y por eso cada una lleva un poco de cariño.</p>
+            <p class="firma">Nelson, carpintero asistente de Lumi</p>
         </div>
     </div>
+</section>
 
-    <!-- Producto 12 -->
-    <div class="producto pronto">
-        <div class="vendido-tag">VENDIDO</div>
-        <div class="contenedor-img">
-            <img loading="lazy" src="img/proximamente.webp" alt="Jardinera de Banco"></div>
-        <div class="info">
-            <h3>Jardinera de Banco</h3>
-            <p>Próximamente</p>
-            <span class="precio">----</span>
+<!-- ============ PREGUNTAS ============ -->
+<section class="seccion" id="preguntas">
+    <div class="envoltura envoltura-angosta">
+        <header class="titulo-seccion reveal">
+            <p class="sobretitulo">Preguntas frecuentes</p>
+            <h2>Antes de escribirme</h2>
+        </header>
+
+        <div class="faq reveal">
+            <details>
+                <summary>¿Cómo compro?</summary>
+                <p>Toca el botón de la pieza que te gusta y se abrirá WhatsApp con un mensaje listo. Conversamos, te confirmo la disponibilidad y coordinamos pago y entrega.</p>
+            </details>
+            <details>
+                <summary>¿Hacen despachos?</summary>
+                <p>Se coordina contigo caso a caso, según dónde estés y el tamaño de la pieza. Todavía no tengo tarifas fijas de envío, así que te cotizo al momento.</p>
+            </details>
+            <details>
+                <summary>¿Cómo se paga?</summary>
+                <p>Lo acordamos por WhatsApp cuando decidas comprar.</p>
+            </details>
+            <details>
+                <summary>¿Fabrican a medida?</summary>
+                <p>Sí. Cuéntame medidas, uso y dónde irá la pieza, y te propongo diseño y precio. Los productos marcados «A pedido» se fabrican por encargo, así que tienen un plazo de elaboración que te informo al cotizar.</p>
+            </details>
+            <details>
+                <summary>¿Cómo cuido la madera?</summary>
+                <p>La madera es un material vivo: con el sol y la lluvia cambia de tono. Si la pieza va al aire libre, conviene renovar el protector una vez al año. Si tienes dudas, pregúntame y te digo cómo.</p>
+            </details>
         </div>
     </div>
+</section>
 
-     
-    <!-- Producto 13 -->
-    <div class="producto pronto">
-        <div class="vendido-tag">VENDIDO</div>
-        <div class="contenedor-img">
-            <img loading="lazy" src="img/proximamente.webp" alt="Carretilla Pequeña"></div>
-        <div class="info">
-            <h3>Carretilla Pequeña</h3>
-            <p>Próximamente</p>
-            <span class="precio">----</span>
+<!-- ============ CONTACTO ============ -->
+<section class="seccion contacto" id="contacto">
+    <div class="envoltura">
+        <div class="contacto-caja reveal">
+            <img class="contacto-gato" src="img/dibujos/lumi-casita.webp" width="211" height="187" loading="lazy" alt="">
+            <h2>¿Hablamos?</h2>
+            <p class="bajada">Escríbeme y te cuento qué hay disponible, o qué podemos fabricar juntos.</p>
+            <div class="contacto-botones">
+                <a class="btn btn-primario btn-wsp" data-wa="Hola, quisiera conversar sobre una pieza de madera" href="https://wa.me/56988842513" target="_blank" rel="noopener">
+                    <img src="img/logo_wsp.webp" width="22" height="22" alt="">WhatsApp +56 9 8884 2513
+                </a>
+                <a class="btn btn-secundario" href="https://www.instagram.com/refugio_lumi" target="_blank" rel="noopener">
+                    <img src="img/logo_instagram.webp" width="22" height="22" alt="">@refugio_lumi
+                </a>
+                <a class="btn btn-secundario" href="mailto:contacto@refugiolumi.cl">
+                    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg>contacto@refugiolumi.cl
+                </a>
+            </div>
         </div>
     </div>
+</section>
 
-    <!-- Producto 14 -->
-     <div class="producto pronto">
-        <div class="vendido-tag">VENDIDO</div>
-        <div class="contenedor-img">
-            <img loading="lazy" src="img/proximamente.webp" alt="Carretilla Mediana"></div>
-        <div class="info">
-            <h3>Carretilla Mediana</h3>
-            <p>Próximamente</p>
-            <span class="precio">----</span>
-        </div>
-    </div>
-
-    <!-- Producto 15 -->
-    <div class="producto pronto">
-        <div class="vendido-tag">VENDIDO</div>
-        <div class="contenedor-img">
-            <img loading="lazy" src="img/proximamente.webp" alt="Banca Rústica Pequeña"></div>
-        <div class="info">
-            <h3>Banca Rústica Pequeña</h3>
-            <p>Próximamente</p>
-            <span class="precio">----</span>
-        </div>
-    </div>
-
-    <!-- Producto 16 -->
-   <div class="producto">
-        <div class="vendido-tag">VENDIDO</div>
-        <div class="contenedor-img">
-            <img loading="lazy" src="img/bancas_mesas/banco_rustico_respaldo.webp" alt="Banca Rústica Respaldo"></div>
-        <div class="info">
-            <h3>Banca Rústica Respaldo</h3>
-            <p>Madera de pino - Método Yakisugi - 120 cm largo</p>
-            <span class="precio">$64.990</span>
-      <a href="https://wa.me/56988842513?text=Hola%2C%20quisiera%20consultar%20por%3A%20Banca%20R%C3%BAstica%20Respaldo" target="_blank" class="boton-whatsapp">
-                <img src="img/logo_wsp.webp" alt=""> Consultar
-            </a> 
-        </div>
-    </div>
-
-    <!-- Producto 17 -->
-    <div class="producto">
-        <div class="vendido-tag">VENDIDO</div>
-        <div class="contenedor-img">
-            <img loading="lazy" src="img/bancas_mesas/sillon_adirondack.webp" alt="Sillón Adirondack"></div>
-        <div class="info">
-            <h3>Sillón Adirondack</h3>
-            <p>Madera Pino</p>
-            <span class="precio">$49.990</span>
-            <a href="https://wa.me/56988842513?text=Hola%2C%20quisiera%20consultar%20por%3A%20Sill%C3%B3n%20Adirondack" target="_blank" class="boton-whatsapp">
-                <img src="img/logo_wsp.webp" alt=""> Consultar
-            </a>
-        </div>
-    </div>
-
-    <!-- Producto 18 -->
-    <div class="producto pronto">
-        <div class="vendido-tag">VENDIDO</div>
-        <div class="contenedor-img">
-            <img loading="lazy" src="img/proximamente.webp" alt="Mesa Rústica Pequeña"></div>
-        <div class="info">
-            <h3>Mesa Rústica Pequeña</h3>
-            <p>Próximamente</p>
-            <span class="precio">----</span>
-        </div>
-    </div>
-
-    <!-- Producto 19 -->
-   <div class="producto pronto">
-        <div class="vendido-tag">VENDIDO</div>
-        <div class="contenedor-img">
-            <img loading="lazy" src="img/proximamente.webp" alt="Mesa Rústica Mediana"></div>
-        <div class="info">
-            <h3>Mesa Rústica Mediana</h3>
-            <p>Próximamente</p>
-            <span class="precio">----</span>
-        </div>
-    </div>
-</div>
-
-<div class="franja-pronto">
-    <strong>Más creaciones en camino 🌿</strong>
-    Casitas, jardineras, carretillas, bancas y mesas. ¿Buscas algo especial? Escríbenos y lo conversamos.
-</div>
-
-<header class="banner-intermedio" style="position: static; transform: none;">
-    <div class="titulo-principal" style="position: static; transform: none;">
-        <h1>OTROS TRABAJOS</h1>
-    </div>
-</header>
-
-<div class="catalogo catalogo-carrusel">
-
-    <!-- Otros trabajos 1: CARRUSEL DE NAIPES v2 -->
-    <div class="naipes" data-naipes>
-        <div class="naipes-escena">
-            <div class="naipe" data-titulo="Cubierta para aire acondicionado"><img src="img/otros/covertor_aire.webp" alt="Cubierta para aire acondicionado"></div>
-        </div>
-        <div class="naipes-titulo"></div>
-        <div class="naipes-puntos"></div>
-    </div>
-</div>
+</main>
 
 <footer class="pie">
-    <p class="pie-titulo">Refugio Lumi</p>
-    <p>Hecho a mano en madera, con cariño.</p>
-    <div class="pie-enlaces">
-        <a href="https://wa.me/56988842513" target="_blank">WhatsApp +569 8884 2513</a>
-        <a href="https://instagram.com/refugio_lumi" target="_blank">Instagram @refugio_lumi</a>
-        <a href="mailto:contacto@refugiolumi.cl">contacto@refugiolumi.cl</a>
+    <div class="envoltura pie-in">
+        <p class="pie-marca">Refugio Lumi</p>
+        <p>Hecho a mano en madera, con cariño.</p>
+        <p class="pie-copy">&copy; <span id="anio">2026</span> Refugio Lumi</p>
     </div>
-    <small>&copy; 2026 Refugio Lumi</small>
 </footer>
 
-<a class="wsp-flotante" href="https://wa.me/56988842513?text=Hola%2C%20quisiera%20consultar%20por%20sus%20productos" target="_blank" aria-label="Escribir por WhatsApp"><img src="img/logo_wsp.webp" alt="WhatsApp"></a>
+<!-- Visor de fotos -->
+<dialog id="visor" aria-label="Visor de fotos">
+    <button class="visor-cerrar" type="button" aria-label="Cerrar">&times;</button>
+    <button class="visor-nav visor-prev" type="button" aria-label="Foto anterior">&#8249;</button>
+    <figure>
+        <img id="visor-img" alt="">
+        <figcaption id="visor-pie"></figcaption>
+    </figure>
+    <button class="visor-nav visor-next" type="button" aria-label="Foto siguiente">&#8250;</button>
+</dialog>
 
-<div class="lightbox" id="lightbox" onclick="this.classList.remove('activo')">
-    <img class="lightbox-img" id="lightbox-img" src="">
-</div>
+<!-- Botón flotante de WhatsApp (solo celular) -->
+<a class="wsp-flotante" data-wa="Hola, quisiera consultar por sus productos" href="https://wa.me/56988842513" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+    <img src="img/logo_wsp.webp" width="56" height="56" alt="">
+</a>
 
-<script>
-    document.querySelectorAll('.contenedor-img').forEach(img => {
-        img.addEventListener('click', () => {
-            document.getElementById('lightbox-img').src = img.querySelector('img').src;
-            document.getElementById('lightbox').classList.add('activo');
-        });
-    });
-</script>
-
-
-<script>
-    /* ===== CARRUSEL DE NAIPES v2 (prueba) ===== */
-    const AUTOPLAY_MS = 5000; // 0 = sin avance automático
-    document.querySelectorAll('[data-naipes]').forEach(caja => {
-        const naipes = [...caja.querySelectorAll('.naipe')];
-        const puntos = caja.querySelector('.naipes-puntos');
-        const titulo = caja.querySelector('.naipes-titulo');
-        const n = naipes.length;
-        if (n === 1) caja.classList.add('uno');
-        let frente = -1, timer = null, x0 = null, arrastro = false;
-
-        naipes.forEach((_, k) => {
-            const p = document.createElement('button');
-            p.className = 'naipes-punto';
-            p.setAttribute('aria-label', 'Foto ' + (k + 1));
-            p.addEventListener('click', () => ir(k));
-            puntos.appendChild(p);
-        });
-
-        function ir(k, dir) {
-            const nuevo = (k + n) % n;
-            if (nuevo === frente) return;
-            const anterior = frente >= 0 ? naipes[frente] : null;
-            dir = dir || 1;
-            frente = nuevo;
-
-            // la que estaba al frente vuela hacia un lado y luego se va al fondo
-            if (anterior) {
-                const clase = dir > 0 ? 'sale-izq' : 'sale-der';
-                anterior.style.transition = '';
-                anterior.classList.add(clase);
-                setTimeout(() => anterior.classList.remove(clase), 280);
-            }
-            naipes.forEach((el, j) => {
-                const d = (j - frente + n) % n;           // 0 = al frente
-                el.dataset.pos = d === 0 ? '0' : d === 1 ? '1' : d === n - 1 ? '2' : 'oculta';
-                el.style.removeProperty('--rx'); el.style.removeProperty('--ry');
-            });
-            puntos.querySelectorAll('.naipes-punto').forEach((p, j) => p.classList.toggle('activo', j === frente));
-
-            titulo.classList.add('cambiando');
-            setTimeout(() => { titulo.textContent = naipes[frente].dataset.titulo; titulo.classList.remove('cambiando'); }, 200);
-            reiniciar();
-        }
-        function reiniciar() {
-            clearInterval(timer);
-            if (AUTOPLAY_MS > 0 && n > 1) timer = setInterval(() => ir(frente + 1, 1), AUTOPLAY_MS);
-        }
-
-        // Tocar: la del frente se amplía; una de atrás pasa al frente
-        naipes.forEach((el, j) => el.addEventListener('click', () => {
-            if (arrastro) return;
-            if (j === frente) {
-                document.getElementById('lightbox-img').src = el.querySelector('img').src;
-                document.getElementById('lightbox').classList.add('activo');
-            } else {
-                ir(j, el.dataset.pos === '2' ? -1 : 1);
-            }
-        }));
-
-        // Inclinación suave de la tarjeta del frente según el mouse
-        caja.addEventListener('mousemove', e => {
-            const el = naipes[frente]; if (!el) return;
-            const r = el.getBoundingClientRect();
-            const px = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
-            const py = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
-            const dentro = Math.abs(px) <= 1.2 && Math.abs(py) <= 1.2;
-            el.style.transition = 'transform 0.12s ease-out, box-shadow 0.5s';
-            el.style.setProperty('--rx', (dentro ? px * 7 : 0) + 'deg');
-            el.style.setProperty('--ry', (dentro ? -py * 7 : 0) + 'deg');
-        });
-        caja.addEventListener('mouseleave', () => {
-            const el = naipes[frente]; if (!el) return;
-            el.style.transition = '';
-            el.style.removeProperty('--rx'); el.style.removeProperty('--ry');
-            reiniciar();
-        });
-        caja.addEventListener('mouseenter', () => clearInterval(timer));
-
-        // Deslizar con el dedo / mouse
-        caja.addEventListener('pointerdown', e => { x0 = e.clientX; arrastro = false; });
-        caja.addEventListener('pointerup', e => {
-            if (x0 === null) return;
-            const dx = e.clientX - x0; x0 = null;
-            if (Math.abs(dx) > 40) { arrastro = true; ir(dx < 0 ? frente + 1 : frente - 1, dx < 0 ? 1 : -1); }
-        });
-
-        ir(0);
-        titulo.textContent = naipes[0].dataset.titulo;
-    });
-</script>
-
+<script src="js/productos.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
