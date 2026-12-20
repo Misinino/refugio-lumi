@@ -47,7 +47,7 @@ window.REFUGIO = {
             categoria: 'bancas',
             nombre: 'Sillón Adirondack',
             detalle: 'Madera de pino',
-            precio: 49990,
+            precio: 89990,
             estado: 'a-pedido',
             fotos: ['img/productos/sillon-adirondack.webp']
         }
