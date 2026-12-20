@@ -110,11 +110,11 @@ p { margin: 0 0 1em; }
 }
 .marca { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
 .marca img { width: 62px; height: auto; }
-.marca span { font-family: var(--fuente-logo); text-transform: uppercase; letter-spacing: .09em; font-size: 1.95rem; color: var(--madera); line-height: 1; }
+.marca span { white-space: nowrap; font-family: var(--fuente-logo); text-transform: uppercase; letter-spacing: .09em; font-size: 1.95rem; color: var(--madera); line-height: 1; }
 
 .menu { display: flex; align-items: center; gap: 4px; }
 .menu a:not(.btn) {
-    padding: 10px 14px; text-decoration: none; font-weight: 600; font-size: .98rem;
+    white-space: nowrap; padding: 10px 14px; text-decoration: none; font-weight: 600; font-size: .98rem;
     border-radius: 999px; color: var(--tinta);
 }
 .menu a:not(.btn):hover { background: var(--papel-2); }
@@ -374,3 +374,17 @@ p { margin: 0 0 1em; }
 .tarjeta { isolation: isolate; backface-visibility: hidden; }
 .tarjeta-foto { transform: translateZ(0); }
 .tarjeta-foto img { backface-visibility: hidden; will-change: transform; }
+
+/* ---------- iPad y pantallas medianas: menú plegable para que la cabecera no se apriete ---------- */
+@media (max-width: 900px) {
+    .menu-btn { display: inline-flex; }
+    .menu {
+        display: none; position: absolute; left: 0; right: 0; top: 100%;
+        flex-direction: column; align-items: stretch; gap: 0; padding: 8px 24px 18px;
+        background: var(--papel); border-bottom: 2px solid var(--tinta);
+    }
+    .menu.abierto { display: flex; }
+    .menu a:not(.btn) { padding: 14px 8px; border-radius: 0; border-bottom: 1px solid rgba(51,38,31,.18); font-size: 1.05rem; }
+    .menu .btn { margin: 14px 0 0; }
+    .wsp-flotante { display: block; }
+}
